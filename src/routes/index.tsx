@@ -20,7 +20,7 @@ const goals: Goal[] = [
     phone: image("print-career-phone.webp"),
     alt: "A sunlit analytics workspace with a laptop, notebook, and plants",
     caption:
-      "Finish meaningful projects in data analysis, programming, and databases. Build a successful career that helps me support my family financially.",
+      "I share a finished data project that brings my programming and database skills together, a step toward a career that supports my family.",
   },
   {
     id: "family",
@@ -28,7 +28,7 @@ const goals: Goal[] = [
     desk: image("print-family-desk.webp"),
     phone: image("print-family-phone.webp"),
     alt: "A family sitting closely together on a beach at sunset",
-    caption: "Feel comfortable talking with my family and enjoy our time together.",
+    caption: "We share a relaxed day by the water, talking comfortably and laughing together.",
   },
   {
     id: "health",
@@ -37,7 +37,7 @@ const goals: Goal[] = [
     phone: image("print-health-phone.webp"),
     alt: "A person stretching in a warm, sunlit home office",
     caption:
-      "Feel stronger and more at home in my body, move with less back pain, and smile with confidence.",
+      "After a gentle stretch, I notice I'm moving with more ease and feel stronger and more at home in my body.",
   },
 ];
 

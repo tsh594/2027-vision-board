@@ -3,9 +3,8 @@
 A responsive vision board presented as an open photo book. It brings together hopes for a
 meaningful career, closer family time, and feeling stronger and more at ease.
 
-The site began as a Lovable export and was refined with ChatGPT into a static React app for
-independent hosting. The original image assets are stored locally in `public/images`; the page
-does not depend on Lovable-hosted assets or services.
+The site is a static React app designed for independent hosting. Image assets are stored locally
+in `public/images`.
 
 ## Run locally
 

@@ -67,6 +67,7 @@ function Index() {
 
   return (
     <main className="book-table">
+      <img className="book-table-wood" src={image("table.webp")} alt="" />
       <div className="book-stage">
         <OpenSpread />
         <TurnedSpread />

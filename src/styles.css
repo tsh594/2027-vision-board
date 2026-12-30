@@ -332,11 +332,8 @@
   border: 0;
   background: none;
   cursor: zoom-in;
-  filter: drop-shadow(0 calc(1 * var(--px)) calc(1 * var(--px)) var(--color-print-shadow))
-    drop-shadow(
-      calc(2 * var(--px)) calc(4 * var(--px)) calc(5 * var(--px)) var(--color-print-shadow)
-    );
-  transition: transform 300ms ease;
+  box-shadow: 0 calc(2 * var(--px)) calc(6 * var(--px)) var(--color-print-shadow);
+  transition: transform 180ms ease-out;
 }
 
 .book-print:focus-visible {
@@ -381,7 +378,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .book-print:hover {
-    transform: translateY(calc(-3 * var(--px))) scale(1.012);
+    transform: translateY(calc(-2 * var(--px)));
   }
 }
 

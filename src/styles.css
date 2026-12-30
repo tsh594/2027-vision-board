@@ -386,7 +386,7 @@
 @media (max-width: 820px) and (max-aspect-ratio: 1/1) {
   .book-stage {
     --grid: 780;
-    width: max(min(100vw, 46.3svh), min(100vw, 30rem));
+    width: max(min(100%, 46.3svh), min(100%, 30rem));
     aspect-ratio: 780 / 1684;
   }
 

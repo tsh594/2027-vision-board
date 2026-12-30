@@ -332,7 +332,6 @@
   border: 0;
   background: none;
   cursor: zoom-in;
-  box-shadow: 0 calc(2 * var(--px)) calc(6 * var(--px)) var(--color-print-shadow);
   transition: transform 180ms ease-out;
 }
 
@@ -345,6 +344,7 @@
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 calc(2 * var(--px)) calc(4 * var(--px)) var(--color-print-shadow));
 }
 
 .book-goal-career .book-print {

@@ -1,0 +1,85 @@
+import { useRef, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+
+import { OpenSpread, TurnedSpread } from "../components/photo-book-paper";
+import { PhotoViewer, type Goal } from "../components/photo-viewer";
+
+export const Route = createFileRoute("/")({ component: Index });
+
+// Must match the media query that switches the book layout in styles.css.
+const UPRIGHT = "(max-width: 820px) and (max-aspect-ratio: 1/1)";
+const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
+
+const goals: Goal[] = [
+  {
+    id: "career",
+    photo: image("career.png"),
+    desk: image("print-career-desk.webp"),
+    phone: image("print-career-phone.webp"),
+    alt: "A sunlit analytics workspace with a laptop, notebook, and plants",
+    caption:
+      "Finish meaningful projects in data analysis, programming, and databases. Build a successful career that helps me support my family financially.",
+  },
+  {
+    id: "family",
+    photo: image("family.jpg"),
+    desk: image("print-family-desk.webp"),
+    phone: image("print-family-phone.webp"),
+    alt: "A family sitting closely together on a beach at sunset",
+    caption: "Feel comfortable talking with my family and enjoy our time together.",
+  },
+  {
+    id: "health",
+    photo: image("health.png"),
+    desk: image("print-health-desk.webp"),
+    phone: image("print-health-phone.webp"),
+    alt: "A person stretching in a warm, sunlit home office",
+    caption:
+      "Feel stronger and more at home in my body, move with less back pain, and smile with confidence.",
+  },
+];
+
+function Index() {
+  const [open, setOpen] = useState<number | null>(null);
+  const openedFrom = useRef<HTMLButtonElement>(null);
+
+  const goal = (index: number) => {
+    const item = goals[index]!;
+    return (
+      <figure className={`book-goal book-goal-${item.id}`}>
+        <button
+          type="button"
+          className="book-print"
+          onClick={(event) => {
+            openedFrom.current = event.currentTarget;
+            setOpen(index);
+          }}
+        >
+          <picture>
+            <source media={UPRIGHT} srcSet={item.phone} />
+            <img src={item.desk} alt={item.alt} />
+          </picture>
+        </button>
+        <figcaption className="book-caption">{item.caption}</figcaption>
+      </figure>
+    );
+  };
+
+  return (
+    <main className="book-table">
+      <div className="book-stage">
+        <OpenSpread />
+        <TurnedSpread />
+        <section className="book-page book-page-first">
+          <h1 className="book-title">2027</h1>
+          {goal(0)}
+        </section>
+        <section className="book-page book-page-second">
+          {goal(1)}
+          {goal(2)}
+        </section>
+      </div>
+      <PhotoViewer goals={goals} index={open} onIndexChange={setOpen} returnFocus={openedFrom} />
+    </main>
+  );
+}

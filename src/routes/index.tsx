@@ -3,12 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { OpenSpread, TurnedSpread } from "../components/photo-book-paper";
 import { PhotoViewer, type Goal } from "../components/photo-viewer";
+import { SoundtrackPlayer } from "../components/soundtrack-player";
 
 export const Route = createFileRoute("/")({ component: Index });
 
 // Must match the media query that switches the book layout in styles.css.
 const UPRIGHT = "(max-width: 820px) and (max-aspect-ratio: 1/1)";
 const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
+const soundtrackUrl = import.meta.env.VITE_SOUNDTRACK_URL?.trim();
 
 const goals: Goal[] = [
   {
@@ -81,6 +83,7 @@ function Index() {
         </section>
       </div>
       <PhotoViewer goals={goals} index={open} onIndexChange={setOpen} returnFocus={openedFrom} />
+      {soundtrackUrl && <SoundtrackPlayer src={soundtrackUrl} />}
     </main>
   );
 }
